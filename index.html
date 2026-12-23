@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111022">
+  <title>Focus Flow · 学习宇宙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Focus Flow 首页">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><b>FOCUS FLOW</b><small>YOUR STUDY UNIVERSE</small></span>
+      </a>
+      <div class="profile-mini">
+        <div class="avatar" id="avatarInitial">同</div>
+        <div class="profile-copy"><strong id="profileName">同学你好</strong><span>保持好奇，持续探索</span></div>
+        <button class="icon-button profile-edit" id="editProfileBtn" aria-label="编辑个人信息" title="编辑个人信息">✎</button>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>学习总览</button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">▤</span>任务清单 <span class="nav-count" id="navTaskCount">0</span></button>
+        <button class="nav-item" data-view="focus"><span class="nav-icon">◷</span>专注时钟</button>
+      </nav>
+      <div class="nav-label category-label">TASK CHANNELS</div>
+      <div class="category-list">
+        <button class="category-item" data-category="课程学习"><i class="dot dot-purple"></i>课程学习</button>
+        <button class="category-item" data-category="编程实践"><i class="dot dot-blue"></i>编程实践</button>
+        <button class="category-item" data-category="阅读整理"><i class="dot dot-orange"></i>阅读整理</button>
+        <button class="category-item" data-category="其他事项"><i class="dot dot-green"></i>其他事项</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="streak-card"><div class="streak-icon">✦</div><div><b>每天进步一点</b><span>让努力看得见</span></div></div>
+        <div class="sidebar-foot">FOCUS FLOW <span>·</span> 2026</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>WORKSPACE</span><i>/</i><b id="breadcrumbCurrent">OVERVIEW</b></div>
+        <div class="topbar-right"><span class="today-chip"><span class="live-dot"></span><span id="todayLabel">今天</span></span><button class="top-avatar" id="topProfileBtn" title="编辑个人信息">同</button></div>
+      </header>
+
+      <section class="view-panel active" id="overviewView">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR PERSONAL LEARNING SPACE</div>
+            <h1>把今天，变成<span class="gradient-text">进步的轨迹。</span></h1>
+            <p class="welcome-sub" id="welcomeText">每一次专注，都是向目标靠近的一小步。</p>
+          </div>
+          <button class="primary-button" id="quickAddBtn"><span>＋</span> 新建任务</button>
+        </div>
+
+        <div class="identity-strip">
+          <div class="identity-symbol">✧</div>
+          <div class="identity-text"><span>LEARNER PROFILE / 学生信息</span><strong id="identityLine">姓名：请填写姓名　　学号：请填写学号</strong></div>
+          <button class="text-button" id="identityEditBtn">完善信息 <span>↗</span></button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card stat-primary"><div class="stat-top"><span>今日待完成</span><span class="stat-icon">◷</span></div><div class="stat-number" id="pendingStat">0</div><div class="stat-foot"><span class="stat-caption">保持节奏，逐项完成</span><span class="stat-decoration">01</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>累计已完成</span><span class="stat-icon icon-green">✓</span></div><div class="stat-number" id="completedStat">0</div><div class="stat-foot"><span class="stat-caption">每一步都值得记录</span><span class="stat-decoration">02</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>今日专注</span><span class="stat-icon icon-orange">◉</span></div><div class="stat-number"><span id="focusStat">0</span><small>分钟</small></div><div class="stat-foot"><span class="stat-caption">专注当下，拒绝分心</span><span class="stat-decoration">03</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel task-panel">
+            <div class="panel-heading"><div><div class="section-kicker">YOUR PLAN</div><h2>今日任务 <span class="heading-count" id="todayTaskCount">0</span></h2></div><button class="subtle-button" id="viewAllTasks">查看全部 <span>→</span></button></div>
+            <div class="task-progress"><div class="progress-track"><span id="todayProgressBar"></span></div><span id="todayProgressText">0% 完成</span></div>
+            <div class="task-list" id="overviewTaskList"></div>
+            <div class="empty-state" id="overviewEmpty" hidden><div class="empty-orbit">✧</div><b>今天还没有安排</b><span>创建一个小目标，开启高效的一天。</span><button class="text-button" id="emptyAddBtn">＋ 添加第一个任务</button></div>
+          </section>
+
+          <section class="panel focus-panel">
+            <div class="panel-heading"><div><div class="section-kicker">DEEP WORK</div><h2>专注时刻</h2></div><span class="pill-status"><i></i> READY</span></div>
+            <div class="focus-visual">
+              <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><div class="timer-display" id="miniTimer">25:00</div><span>专注倒计时</span></div><i class="orbit-star star-a">✦</i><i class="orbit-star star-b">✧</i>
+            </div>
+            <p class="focus-hint">给自己一段不被打扰的时间</p>
+            <button class="focus-start-button" id="startFocusBtn">开始专注 <span>↗</span></button>
+            <div class="focus-meta"><span>建议时长 <b>25 min</b></span><span>休息间隔 <b>5 min</b></span></div>
+          </section>
+        </div>
+
+        <section class="panel week-panel">
+          <div class="panel-heading"><div><div class="section-kicker">CONSISTENCY IS KEY</div><h2>本周学习节奏</h2></div><span class="week-note">完成任务趋势</span></div>
+          <div class="week-chart" id="weekChart" aria-label="本周每日完成任务数量图表"></div>
+        </section>
+        <footer class="page-footer">DESIGNED TO HELP YOU GROW <span>✦</span> 每天比昨天更进一步</footer>
+      </section>
+
+      <section class="view-panel" id="tasksView">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>MAKE IT HAPPEN</div><h1>任务<span class="gradient-text">清单。</span></h1><p class="welcome-sub">把想法拆解成行动，让每件事都有迹可循。</p></div><button class="primary-button" id="tasksAddBtn">＋ 新建任务</button></div>
+        <section class="panel all-tasks-panel">
+          <div class="task-toolbar"><div class="filter-tabs"><button class="filter-tab active" data-filter="all">全部任务</button><button class="filter-tab" data-filter="active">进行中</button><button class="filter-tab" data-filter="completed">已完成</button></div><label class="search-box"><span>⌕</span><input id="taskSearch" type="search" placeholder="搜索任务..."></label></div>
+          <div class="task-list full-task-list" id="allTaskList"></div>
+          <div class="empty-state" id="allTasksEmpty" hidden><div class="empty-orbit">✧</div><b>没有找到相关任务</b><span>试试更换筛选条件，或创建新的任务。</span></div>
+        </section>
+      </section>
+
+      <section class="view-panel" id="focusView">
+        <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>DEEP WORK MODE</div><h1>进入<span class="gradient-text">心流状态。</span></h1><p class="welcome-sub">屏蔽干扰，把注意力留给真正重要的事。</p></div></div>
+        <section class="focus-large-panel">
+          <div class="focus-large-orbit orbit-a"></div><div class="focus-large-orbit orbit-b"></div><div class="focus-large-star">✦</div>
+          <div class="focus-large-content"><span class="focus-mode-label">POMODORO TIMER</span><div class="large-timer" id="largeTimer">25:00</div><div class="timer-mode" id="timerMode">专注时间 · 保持投入</div>
+            <div class="timer-controls"><button class="primary-button" id="timerToggle">开始计时</button><button class="outline-button" id="timerReset">重置</button></div>
+            <div class="duration-options"><span>时长</span><button class="duration-btn active" data-minutes="25">25 分钟</button><button class="duration-btn" data-minutes="45">45 分钟</button><button class="duration-btn" data-minutes="60">60 分钟</button></div>
+          </div>
+        </section>
+        <div class="focus-tips-grid"><article class="tip-card"><span>01 / PREPARE</span><b>明确一个目标</b><p>开始前想清楚这段时间最重要的一件事。</p></article><article class="tip-card"><span>02 / FOCUS</span><b>减少外界干扰</b><p>暂时关闭无关页面，把注意力放在当前任务。</p></article><article class="tip-card"><span>03 / REST</span><b>适时休息</b><p>完成一轮专注后，给大脑一点恢复时间。</p></article></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" hidden>
+    <form class="modal-card" id="taskForm">
+      <div class="modal-heading"><div><div class="section-kicker">NEW MISSION</div><h2 id="taskModalTitle">创建新任务</h2></div><button type="button" class="modal-close" data-close="taskModal">×</button></div>
+      <input type="hidden" id="taskId">
+      <label class="form-label">任务名称<input id="taskTitle" type="text" maxlength="60" placeholder="例如：完成数据结构复习" required></label>
+      <label class="form-label">任务描述<textarea id="taskDescription" rows="3" maxlength="160" placeholder="写下这项任务的具体目标（选填）"></textarea></label>
+      <div class="form-two-col"><label class="form-label">任务分类<select id="taskCategory"><option>课程学习</option><option>编程实践</option><option>阅读整理</option><option>其他事项</option></select></label><label class="form-label">计划日期<input id="taskDate" type="date" required></label></div>
+      <div class="modal-actions"><button type="button" class="outline-button" data-close="taskModal">取消</button><button type="submit" class="primary-button">保存任务 <span>↗</span></button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <form class="modal-card profile-modal" id="profileForm">
+      <div class="modal-heading"><div><div class="section-kicker">LEARNER PROFILE</div><h2>完善学生信息</h2></div><button type="button" class="modal-close" data-close="profileModal">×</button></div>
+      <p class="modal-description">信息会显示在学习总览页，方便实验截图展示。</p>
+      <label class="form-label">学生姓名<input id="studentName" type="text" maxlength="20" placeholder="请输入姓名" required></label>
+      <label class="form-label">学生学号<input id="studentNumber" type="text" maxlength="30" placeholder="请输入学号" required></label>
+      <div class="modal-actions"><button type="button" class="outline-button" data-close="profileModal">取消</button><button type="submit" class="primary-button">保存信息 <span>↗</span></button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
